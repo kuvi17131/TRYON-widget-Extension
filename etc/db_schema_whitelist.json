@@ -1,0 +1,41 @@
+{
+    "VTO_PRODUCT_VIEWS": {
+        "column": {
+            "view_id": true,
+            "product_id": true,
+            "sku": true,
+            "view_type": true,
+            "image_path": true,
+            "validation_status": true,
+            "validation_error": true,
+            "updated_at": true
+        },
+        "index": {
+            "VTO_PRODUCT_VIEWS_SKU": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "VTO_PRODUCT_VIEWS_PRODUCT_ID_VIEW_TYPE": true,
+            "VTO_PRODUCT_VIEWS_PRODUCT_ID_CATALOG_PRODUCT_ENTITY_ENTITY_ID": true
+        }
+    },
+    "VTO_TRYON_JOBS": {
+        "column": {
+            "job_id": true,
+            "product_id": true,
+            "customer_session_token": true,
+            "model_category": true,
+            "selected_size": true,
+            "status": true,
+            "error_code": true,
+            "created_at": true,
+            "expires_at": true
+        },
+        "index": {
+            "VTO_TRYON_JOBS_SESSION": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

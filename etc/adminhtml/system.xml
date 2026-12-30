@@ -1,0 +1,149 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="virtual_tryon" translate="label" sortOrder="450">
+            <label>Virtual Try-On</label>
+        </tab>
+        <section id="virtual_tryon" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Virtual Try-On</label>
+            <tab>virtual_tryon</tab>
+            <resource>VirtualTryOn_FashionAI::config</resource>
+
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Virtual Try-On</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Master switch to enable or disable the Virtual Try-On storefront widget and APIs.</comment>
+                </field>
+                <field id="max_image_size_mb" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Max Image Size (MB)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Maximum allowed upload size per photograph in megabytes.</comment>
+                </field>
+                <field id="allowed_formats" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Allowed Image Formats</label>
+                    <comment>Comma-separated list of allowed formats (e.g. jpg,jpeg,png,webp).</comment>
+                </field>
+                <field id="retention_hours" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Image Retention Period (Hours)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Temporary customer photographs and generated results are deleted after this duration.</comment>
+                </field>
+                <field id="require_explicit_consent" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Require Explicit Customer Consent</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Customer must accept the privacy notice before uploading photographs.</comment>
+                </field>
+            </group>
+
+            <group id="photoroom" translate="label" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>PhotoRoom Virtual Try-On API</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Use PhotoRoom Virtual Try-On</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Calls PhotoRoom /v2/edit directly from PHP without needing an external Python AI service.</comment>
+                </field>
+                <field id="endpoint" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>PhotoRoom Edit Endpoint</label>
+                    <validate>validate-url</validate>
+                    <comment>Default: https://image-api.photoroom.com/v2/edit</comment>
+                </field>
+                <field id="api_key" translate="label comment" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>PhotoRoom API Key (Sandbox or Live)</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Stored encrypted in Magento database. Never exposed to the browser or committed to git.</comment>
+                </field>
+                <field id="timeout_seconds" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Request Timeout (Seconds)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+            </group>
+
+            <group id="ai_service" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Python AI Service Connection (Optional Fallback)</label>
+                <field id="base_url" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>AI Service Base URL</label>
+                    <validate>validate-url</validate>
+                    <comment>URL of the optional external FastAPI service (used only when PhotoRoom is disabled).</comment>
+                </field>
+                <field id="api_token" translate="label comment" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Service Authentication Token</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Shared secret bearer token for Magento-to-Python authentication.</comment>
+                </field>
+                <field id="timeout_seconds" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Request Timeout (Seconds)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                </field>
+                <field id="verify_ssl" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Verify SSL Certificate</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Keep enabled in staging and production.</comment>
+                </field>
+            </group>
+
+            <group id="processing" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Validation &amp; Processing Options</label>
+                <field id="enable_folded_detection" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Folded Garment Detection</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="enable_view_mismatch_detection" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Customer View Orientation Check</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="enable_size_fallback" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable Size Chart Fallback Estimation</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Uses standard regular-fit size estimation when a product lacks a custom size chart.</comment>
+                </field>
+            </group>
+
+            <group id="category_mapping" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Catalogue &amp; Attribute Mapping</label>
+                <field id="color_attribute" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Color Attribute Code</label>
+                    <comment>Product attribute holding color values (default: color). Leave blank to skip.</comment>
+                </field>
+                <field id="size_attribute" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Size Attribute Code</label>
+                    <comment>Product attribute holding size values (default: size).</comment>
+                </field>
+                <field id="garment_type_attribute" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Garment Type Attribute Code</label>
+                    <comment>Optional custom attribute for garment type (e.g. upper, bottom, dress). Auto-inferred if empty.</comment>
+                </field>
+                <field id="color_images_attribute" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Color-to-Image JSON Map Attribute Code</label>
+                    <comment>Optional JSON attribute mapping color names to product media paths. If empty, standard configurable child images are used automatically.</comment>
+                </field>
+                <field id="male_category_ids" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Men Category IDs</label>
+                    <comment>Optional comma-separated Magento category IDs for Men. Auto-inferred from category names if empty.</comment>
+                </field>
+                <field id="female_category_ids" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Women Category IDs</label>
+                    <comment>Optional comma-separated Magento category IDs for Women. Auto-inferred from category names if empty.</comment>
+                </field>
+                <field id="kids_category_ids" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Kids Category IDs</label>
+                    <comment>Optional comma-separated Magento category IDs for Kids. Auto-inferred from category names if empty.</comment>
+                </field>
+                <field id="unisex_category_ids" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Unisex / Accessories Category IDs</label>
+                    <comment>Optional comma-separated Magento category IDs for Unisex items/accessories.</comment>
+                </field>
+                <field id="custom_swatch_selectors" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Custom Theme Color Swatch CSS Selectors</label>
+                    <comment>Optional comma-separated CSS selectors checked after standard Magento Luma/Hyvä swatch selectors.</comment>
+                </field>
+                <field id="custom_admin_modal_id" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Custom Admin Product Modal ID</label>
+                    <comment>Optional DOM ID of a custom admin product modal where the Enable for Try_on checkbox should be injected. Leave empty for standard Catalog &#8594; Products.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
